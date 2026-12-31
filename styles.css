@@ -1307,3 +1307,51 @@ select option {
 .sd-box { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255,255,255,0.04); font-size: .82rem; color: var(--text); }
 .sd-arrow { color: var(--brand-2); font-weight: 700; }
 .sd-note { margin: 12px 0 0; font-size: .86rem; }
+
+/* RF-19 / CA-34: Botón flotante WhatsApp */
+.nexo-wa-btn {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  background: #0b0f19;
+  color: #f8fafc;
+  border: 1px solid #10b981;
+  border-radius: 9999px;
+  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.nexo-wa-btn:hover,
+.nexo-wa-btn:focus-visible {
+  transform: translateY(-2px);
+  background: #111827;
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.3);
+  outline: none;
+}
+.nexo-wa-dot {
+  width: 8px;
+  height: 8px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10b981;
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  .nexo-wa-btn {
+    bottom: 16px;
+    left: 16px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexo-wa-btn { transition: none; }
+}

@@ -98,3 +98,38 @@
     });
   }
 })();
+
+/* RF-19 / CA-35: Chatwoot asíncrono, condicionado a token.
+   Sin CHATWOOT_WEBSITE_TOKEN no se carga ningún script de terceros
+   (cero errores de consola en GitHub Pages). */
+(function () {
+  "use strict";
+  var CHATWOOT_BASE_URL = "https://app.chatwoot.com";
+  var CHATWOOT_WEBSITE_TOKEN = ""; // Pendiente: token real del inbox web de Chatwoot
+
+  window.chatwootSettings = {
+    hideMessageBubble: false,
+    position: "right",
+    locale: "es",
+    type: "standard",
+    darkMode: "dark"
+  };
+
+  if (!CHATWOOT_WEBSITE_TOKEN) {
+    return; // Chatwoot no configurado: solo queda el botón de WhatsApp.
+  }
+
+  var script = document.createElement("script");
+  script.src = CHATWOOT_BASE_URL + "/packs/js/sdk.js";
+  script.defer = true;
+  script.async = true;
+  script.onload = function () {
+    if (window.chatwootSDK) {
+      window.chatwootSDK.run({
+        websiteToken: CHATWOOT_WEBSITE_TOKEN,
+        baseUrl: CHATWOOT_BASE_URL
+      });
+    }
+  };
+  document.body.appendChild(script);
+})();
